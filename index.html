@@ -195,7 +195,7 @@ textarea{resize:none}
   <label>DeepSeek API Key</label>
   <input type="password" id="set-api-key" placeholder="sk-…">
   <label>Base URL</label>
-  <input type="text" id="set-base-url" placeholder="https://api.deepseek.com">
+  <input type="text" id="set-base-url" placeholder="https://api.deepseek.com/v1">
   <label>访问密码</label>
   <input type="password" id="set-access-code" placeholder="设置网页访问密码">
   <button id="settings-save-btn">保存设置</button>
@@ -620,7 +620,8 @@ async function send(){
   $sendBtn.classList.add('stop-btn');
   $sendBtn.onclick=stopSend;
   try{
-    const baseUrl=settings.baseUrl.replace(/\/+$/,'');
+    let baseUrl=settings.baseUrl.replace(/\/+$/,'');
+    if(!baseUrl.endsWith('/v1'))baseUrl+='/v1';
     const res=await fetch(baseUrl+'/chat/completions',{
       method:'POST',
       headers:{'Content-Type':'application/json','Authorization':'Bearer '+settings.apiKey},
